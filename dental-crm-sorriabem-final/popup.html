@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro Rápido - Sorria Bem</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    
+    <header class="header">
+      <div class="header-icon">🦷</div>
+      <h1 class="header-title">Cadastro de Leads</h1>
+      <p class="header-subtitle">Sorria Bem</p>
+    </header>
+
+    <div id="homeScreen" class="screen active">
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Hoje</span>
+          <span id="todayCount" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <span id="totalCount" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <button id="btnAddLead" class="btn btn-primary">
+        <span class="btn-icon">➕</span>
+        <span>Novo Lead</span>
+      </button>
+
+      <button id="btnFillContract" class="btn btn-primary" style="margin-top: 12px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+        <span class="btn-icon">📄</span>
+        <span>Preencher Contrato</span>
+      </button>
+    </div>
+
+    <div id="formScreen" class="screen">
+      <button id="btnBack" class="btn-back">← Voltar</button>
+      
+      <form id="leadForm" class="form">
+        <div class="form-group">
+          <label>Nome do Lead *</label>
+          <input 
+            type="text" 
+            id="leadName" 
+            class="form-input" 
+            placeholder="Digite o nome completo"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Telefone Celular *</label>
+          <input 
+            type="tel" 
+            id="leadPhone" 
+            class="form-input" 
+            placeholder="(00) 00000-0000"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Tipo *</label>
+          <select id="leadType" class="form-select" required>
+            <option value="">Selecione...</option>
+            <option value="assistente">Assistente</option>
+            <option value="indicacao">Indicação</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="assistantGroup" style="display: none;">
+          <label>Assistente *</label>
+          <select id="leadAssistant" class="form-select">
+            <option value="">Selecione...</option>
+            <option value="ANNA BEATRIZ">Anna Beatriz</option>
+            <option value="LEANDRA TRAJANO">Leandra Trajano</option>
+            <option value="RUAN ALEXANDRE">Ruan Alexandre</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-submit">
+          <span class="btn-icon">✓</span>
+          <span>Preencher no CRM</span>
+        </button>
+      </form>
+    </div>
+
+    <div id="loadingScreen" class="screen">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Preenchendo campos...</p>
+      </div>
+    </div>
+
+    <div id="successScreen" class="screen">
+      <div class="result success">
+        <div class="result-icon">✓</div>
+        <h2 id="successTitle">Campos Preenchidos!</h2>
+        <p id="successMessage">Revise os dados e clique em Salvar no CRM</p>
+        <button id="btnNewLead" class="btn btn-primary">Cadastrar Outro</button>
+        <button id="btnClose" class="btn btn-secondary">Fechar</button>
+      </div>
+    </div>
+
+    <div id="errorScreen" class="screen">
+      <div class="result error">
+        <div class="result-icon">⚠️</div>
+        <h2>Erro no Cadastro</h2>
+        <p id="errorMessage"></p>
+        <button id="btnRetry" class="btn btn-primary">Tentar Novamente</button>
+        <button id="btnBackToHome" class="btn btn-secondary">Voltar</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
